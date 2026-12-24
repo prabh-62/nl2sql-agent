@@ -25,6 +25,8 @@ The demo must cost nothing, run next to the free-tier database (westus2), keep "
 - The client IP behind App Service arrives in `X-Forwarded-For`; the per-IP quota works with `ForwardLimit = 1` (verified: the live quota counts down per visitor).
 - The serverless database auto-pauses; connections now retry for up to about a minute while it resumes.
 
+**Update, 2026-12-24:** back to **framework-dependent**. The site's startup log shows App Service running .NET 11.0.1, the same version the app now targets, so the deploy is much smaller and Microsoft patches the runtime. Before targeting a newer preview .NET, check the `ASP .NETCore Version` line in the site's `*_default_docker.log` first.
+
 ## Consequences
 
 - Free, but F1 has no Always On: after about 20 idle minutes the app sleeps, and the next visitor waits for a cold start. There are 60 CPU minutes a day; the demo cap (200 questions) keeps us well under it.
