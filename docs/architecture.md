@@ -183,7 +183,7 @@ Voided and cancelled orders are already excluded, and the same views carry row-l
 %%{init: {'theme':'base'}}%%
 flowchart LR
     Push["git push main"] --> CI
-    Bot["🤖 Dependabot security fix<br/>(patch or minor, PR checks green)"] -- "auto-merge" --> CI
+    Bot["🤖 Dependabot update<br/>(patch or minor, PR checks green)"] -- "auto-merge" --> CI
 
     subgraph CI["✅ ci.yml"]
         direction TB
@@ -217,6 +217,6 @@ flowchart LR
     class Bot step;
 ```
 
-Dependabot's security fixes go through the same checks twice: on the pull request before the merge, and on `main` before the deploy ([ADR 0012](adr/0012-automatic-security-updates.md)).
+Dependabot's updates go through the same checks twice: on the pull request before the merge, and on `main` before the deploy ([ADR 0012](adr/0012-automatic-security-updates.md)).
 
 Database schema changes (the dacpac and seed) are deliberately applied from a developer's machine, not from CI: the database is shared and free-tier, and schema changes are rare.

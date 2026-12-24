@@ -183,7 +183,7 @@ Point it at your resources in `src/Nl2Sql.AppHost/appsettings.json` (server, dat
 
 **Deploy:** `infra/bootstrap/deploy.sh` once (creates the two managed identities with GitHub OIDC), then every green build on `main` deploys through `.github/workflows/deploy.yml`. See [ADR 0003](docs/adr/0003-app-service-f1-with-bicep.md).
 
-**Security updates:** Dependabot's patch and minor security fixes merge themselves once CI passes, and deploy only after the safety tests pass on `main`. See [ADR 0012](docs/adr/0012-automatic-security-updates.md).
+**Package updates:** Dependabot opens security fixes as soon as they're needed and routine updates weekly. Patch and minor ones merge themselves once CI passes, and deploy only after CI passes again on `main`. See [ADR 0012](docs/adr/0012-automatic-security-updates.md).
 
 ---
 

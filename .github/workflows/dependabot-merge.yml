@@ -1,8 +1,5 @@
 name: dependabot-merge
 
-# Merges Dependabot's patch and minor security fixes once ci passes on the pull request, then runs ci on
-# main. That run includes the safety tests, and deploy.yml deploys only if all of it passes.
-# Anything else (major versions, workflow files, unmarked updates) stays open for a person.
 on:
   workflow_run:
     workflows: [ci]
