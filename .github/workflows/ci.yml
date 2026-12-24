@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # dependabot-merge.yml starts this on main after merging: merges made with GITHUB_TOKEN don't trigger `push`.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,7 +22,7 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: true
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-dotnet@v6.0.0
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           cache: true
@@ -39,7 +41,7 @@ jobs:
   # GitHub OIDC as the nl2sql-reader managed identity (the identity production uses). No secrets:
   # the IDs are repository variables. Forks can't get an OIDC token, so their PRs skip this.
   safety:
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -50,12 +52,12 @@ jobs:
       NL2SQL_SAFETY_MODE: direct
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-dotnet@v6.0.0
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           cache: true
           cache-dependency-path: "**/packages.lock.json"
-      - uses: azure/login@v3.1.0
+      - uses: azure/login@v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -74,7 +76,7 @@ jobs:
       # Pinned to an exact release: the floating v1 tag no longer receives updates.
       # Vite+ resolves Node from engines.node and pnpm from devEngines in src/web/package.json,
       # and installs with the frozen pnpm-lock.yaml.
-      - uses: voidzero-dev/setup-vp@v1.21.2
+      - uses: voidzero-dev/setup-vp@v1.23.2
         with:
           working-directory: src/web
           cache: true

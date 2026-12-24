@@ -16,7 +16,7 @@ var foundry = builder.AddConnectionString("foundry", ReferenceExpression.Create(
     $"Endpoint=https://{foundryName}.cognitiveservices.azure.com/;Deployment={chatDeployment}"));
 
 // Deploys the schema (dacpac), adds the reader identity, loads the seed, then exits.
-var migrations = builder.AddProject<Projects.Nl2Sql_MigrationService>("migrations")
+var migrations = builder.AddDotnetProject("migrations", "../Nl2Sql.MigrationService/Nl2Sql.MigrationService.csproj")
     .WithReference(db);
 
 // The nl2sql-reader managed identity (infra/bootstrap) that App Service and CI sign in as.
@@ -28,7 +28,7 @@ if (builder.Configuration["ReaderIdentity:ClientId"] is { Length: > 0 } readerCl
         .WithEnvironment("ReaderIdentity__ClientId", readerClientId);
 }
 
-var api = builder.AddProject<Projects.Nl2Sql_Api>("api")
+var api = builder.AddDotnetProject("api", "../Nl2Sql.Api/Nl2Sql.Api.csproj")
     .WithReference(db)
     .WaitForCompletion(migrations)
     .WithReference(foundry)

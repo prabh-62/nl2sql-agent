@@ -166,7 +166,7 @@ The data has realistic patterns to find: morning rushes, weekday vs weekend diff
 You need your own Azure SQL database and Azure AI Foundry (Azure OpenAI) deployment; everything signs in with your `az login`, no keys.
 
 ```bash
-# .NET 11 SDK (pinned in global.json), Aspire CLI 13.6, Node 26 via Vite+ (vp), Azure CLI
+# .NET 11 SDK (pinned in global.json), Aspire CLI 17, Node 26 via Vite+ (vp), Azure CLI
 az login
 aspire run          # migrations + seed, API, and the web app, with the Aspire dashboard
 ```
@@ -182,6 +182,8 @@ Point it at your resources in `src/Nl2Sql.AppHost/appsettings.json` (server, dat
 | Debug everything | VS Code → **Aspire: run and debug everything** (F5) |
 
 **Deploy:** `infra/bootstrap/deploy.sh` once (creates the two managed identities with GitHub OIDC), then every green build on `main` deploys through `.github/workflows/deploy.yml`. See [ADR 0003](docs/adr/0003-app-service-f1-with-bicep.md).
+
+**Security updates:** Dependabot's patch and minor security fixes merge themselves once CI passes, and deploy only after the safety tests pass on `main`. See [ADR 0012](docs/adr/0012-automatic-security-updates.md).
 
 ---
 

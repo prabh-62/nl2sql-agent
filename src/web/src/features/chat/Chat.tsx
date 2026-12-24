@@ -34,7 +34,8 @@ export function Chat({
       }),
     [persona.id],
   );
-  const { messages, sendMessage, isLoading, error, stop } = useChat({ connection });
+  const [threadId] = useState(() => crypto.randomUUID());
+  const { messages, sendMessage, isLoading, error, stop } = useChat({ connection, threadId });
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
 

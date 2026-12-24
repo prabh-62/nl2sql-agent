@@ -15,4 +15,5 @@ Each record explains one decision: the context, what we chose, what it costs, an
 | [0009](0009-personas-and-demo-limits.md) | Demo personas, agent limits and the public demo's quota | Accepted |
 | [0010](0010-charts-from-run-query.md) | Charts are suggested in the same call as the query | Accepted |
 | [0011](0011-evals-by-result-set.md) | Evals compare result sets, per model and catalog mode | Accepted |
+| [0012](0012-automatic-security-updates.md) | Security updates merge and deploy themselves | Accepted |
 

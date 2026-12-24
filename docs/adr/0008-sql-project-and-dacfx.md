@@ -20,7 +20,8 @@ Deploy options: `BlockOnPossibleDataLoss`, no dropping of objects, permissions o
 
 ## What we learned
 
-- Builds and deploys on .NET 11 RC2. DacFx is compiled against SqlClient 6.1.5; it works with SqlClient 7.1.1 unified in.
+- Builds and deploys on .NET 11. DacFx is compiled against an older SqlClient; it works with the newer one unified in (first 7.1.1, now 8.0.0).
+- SqlClient 8.0.0 has a startup race: connections opened at the same time can fail with "Cannot find an authentication provider" ([dotnet/SqlClient#5183](https://github.com/dotnet/SqlClient/issues/5183)). `ReaderConnection` loads the provider once, up front, until a fix ships. The safety tests caught it, because they open many connections at once.
 - In an `.slnx` solution the `.sqlproj` needs an explicit `<Build />` element, or the solution build silently skips it.
 - Write check constraints the way SQL Server stores them (`IN (...)` becomes reversed `OR`s), or DacFx recreates them on every deploy.
 - With `IncludeTransactionalScripts`, a deploy that has to drop and recreate the security policy never exposes the tables without RLS.

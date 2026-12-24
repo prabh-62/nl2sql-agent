@@ -41,3 +41,7 @@ Nothing in Azure is created or changed by `aspire run`.
 ## Reusable lesson
 
 `PublishAsExisting`/`RunAsExisting` on a server doesn't make its child resources existing. Always run `aspire publish` to a local folder, read the Bicep and run `az deployment group what-if` on it before any deploy touches shared or free-tier resources.
+
+## Update: Aspire 17 (2026-12-24)
+
+Aspire 17 retired `Aspire.AppHost.Sdk` and `AddProject<T>()`. The AppHost now uses the plain .NET SDK and `AddDotnetProject(name, path)`. The decision here is unchanged: Azure resources are still referenced by connection string only.

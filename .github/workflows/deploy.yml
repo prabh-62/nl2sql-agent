@@ -27,7 +27,13 @@ env:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # `branches: [main]` only matches the branch's name, and a fork's pull request can come from a branch
+    # called main too. So never deploy a pull request's run: only this repository's own main.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     # No GitHub environment on purpose: it would change the OIDC subject the deployer trusts
     # (ref:refs/heads/main).
@@ -36,12 +42,12 @@ jobs:
         with:
           # The commit CI just tested, not whatever main points to now.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-      - uses: actions/setup-dotnet@v6.0.0
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           global-json-file: global.json
           cache: true
           cache-dependency-path: "**/packages.lock.json"
-      - uses: voidzero-dev/setup-vp@v1.21.2
+      - uses: voidzero-dev/setup-vp@v1.23.2
         with:
           working-directory: src/web
           cache: true
@@ -49,15 +55,14 @@ jobs:
       - name: Build the web app
         working-directory: src/web
         run: vp build
-      # Self-contained: App Service only has the .NET 11 RC1 runtime and the app needs RC2, so the
-      # deploy carries its own runtime. Switch back to framework-dependent once App Service has it.
+      # Framework-dependent: runs on App Service's own .NET 11 runtime, which gets security patches without a redeploy.
       - name: Publish the API with the web app in wwwroot
         run: |
-          dotnet publish src/Nl2Sql.Api --configuration Release --runtime linux-x64 --self-contained true --output publish
+          dotnet publish src/Nl2Sql.Api --configuration Release --output publish
           mkdir -p publish/wwwroot
           cp -r src/web/dist/. publish/wwwroot/
 
-      - uses: azure/login@v3.1.0
+      - uses: azure/login@v3.1.1
         with:
           client-id: ${{ vars.AZURE_DEPLOYER_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}

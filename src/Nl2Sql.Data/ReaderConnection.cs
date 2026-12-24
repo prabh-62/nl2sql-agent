@@ -26,6 +26,12 @@ public static partial class ReaderConnection
             MaxTimeInterval = TimeSpan.FromSeconds(20),
         });
 
+    // SqlClient 8.0 finds the Entra provider lazily, and connections opened while another thread is still
+    // looking fail with "Cannot find an authentication provider" (dotnet/SqlClient#5183). A static
+    // constructor makes every caller wait until it's done. Remove once a fixed SqlClient ships.
+    static ReaderConnection() =>
+        _ = SqlAuthenticationProvider.GetProvider(SqlAuthenticationMethod.ActiveDirectoryDefault);
+
     public static async Task<ReaderSession> OpenAsync(
         string connectionString,
         TenantScope scope,

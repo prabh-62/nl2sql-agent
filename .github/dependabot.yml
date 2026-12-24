@@ -1,0 +1,38 @@
+# Security updates only: open-pull-requests-limit 0 turns off routine version updates, not security ones.
+# Patch and minor fixes are grouped and merged by dependabot-merge.yml; major ones get their own PR for review.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix"
+      include: scope
+    groups:
+      nuget-security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /src/web
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix"
+      include: scope
+    groups:
+      npm-security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+
+  # Never merged automatically: GITHUB_TOKEN may not change workflow files.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "ci"

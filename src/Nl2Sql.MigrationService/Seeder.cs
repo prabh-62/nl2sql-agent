@@ -3,12 +3,12 @@ using Microsoft.Data.SqlClient;
 namespace Nl2Sql.MigrationService;
 
 /// <summary>
-/// Loads <see cref="SeedData"/> once. Bump <see cref="SeedVersion"/> when the generator changes;
+/// Loads <see cref="SeedData"/> once. Bump <see cref="SeedVersion"/> when the generator changes, or to move the data up to today;
 /// the next run then replaces the data.
 /// </summary>
 internal static class Seeder
 {
-    public const int SeedVersion = 2;
+    public const int SeedVersion = 3;
 
     private static readonly string[] TablesInDeleteOrder =
         ["Refunds", "Payments", "OrderLineModifiers", "OrderLines", "Orders", "Customers", "MenuItems", "Modifiers", "Sizes", "Locations", "Brands"];

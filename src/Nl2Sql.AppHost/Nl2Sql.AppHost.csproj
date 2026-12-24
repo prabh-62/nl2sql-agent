@@ -1,17 +1,13 @@
-<Project Sdk="Aspire.AppHost.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <UserSecretsId>nl2sql-agent-apphost</UserSecretsId>
-    <AspireUseCliBundle>true</AspireUseCliBundle>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Nl2Sql.Api\Nl2Sql.Api.csproj" />
-    <ProjectReference Include="..\Nl2Sql.MigrationService\Nl2Sql.MigrationService.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
   </ItemGroup>
 

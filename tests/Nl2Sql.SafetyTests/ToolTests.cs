@@ -59,12 +59,20 @@ public sealed class ToolTests
         await using var session = await SafetyDatabase.OpenAsync(new TenantScope(1, locationId == 0 ? null : locationId));
         var examples = await Catalog.GetExamplesAsync(session, "", 100, TestContext.Current.CancellationToken);
 
+        var lastDay = await session.Connection.ScalarAsync<DateTime>("SELECT CAST(MAX(LocalDate) AS datetime2) FROM ai.Orders;");
+
         Assert.NotEmpty(examples);
         foreach (var example in examples)
         {
             var result = await QueryRunner.RunAsync(session, example.Sql, TestContext.Current.CancellationToken);
             Assert.True(result.Succeeded, $"'{example.Question}': {result.Error}");
-            Assert.NotEmpty(result.Rows);
+
+            // The demo data ends on the day it was seeded, so "last week" is empty once it ages. Ask again
+            // as if today were the last day with data: then every example must return rows.
+            var asOfLastDay = example.Sql.Replace("SYSDATETIME()", $"CAST('{lastDay:yyyy-MM-dd}' AS datetime2)", StringComparison.Ordinal);
+            var dated = await QueryRunner.RunAsync(session, asOfLastDay, TestContext.Current.CancellationToken);
+            Assert.True(dated.Succeeded, $"'{example.Question}' as of {lastDay:yyyy-MM-dd}: {dated.Error}");
+            Assert.NotEmpty(dated.Rows);
         }
     }
 
