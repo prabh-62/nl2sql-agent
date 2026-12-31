@@ -76,7 +76,7 @@ jobs:
       # Pinned to an exact release: the floating v1 tag no longer receives updates.
       # Vite+ resolves Node from engines.node and pnpm from devEngines in src/web/package.json,
       # and installs with the frozen pnpm-lock.yaml.
-      - uses: voidzero-dev/setup-vp@v1.23.2
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
           working-directory: src/web
           cache: true
